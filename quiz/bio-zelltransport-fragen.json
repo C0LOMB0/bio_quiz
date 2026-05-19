@@ -1,0 +1,667 @@
+{
+  "title": "Bio Zelltransport-Quiz",
+  "description": "Fragen zu Diffusion, Osmose, passivem und aktivem Transport, Endozytose, Exozytose, Phagozytose und Pinozytose.",
+  "topics": [
+    {
+      "id": "grundlagen",
+      "label": "Grundlagen"
+    },
+    {
+      "id": "diffusion",
+      "label": "Diffusion"
+    },
+    {
+      "id": "osmose",
+      "label": "Osmose"
+    },
+    {
+      "id": "passiv-aktiv",
+      "label": "Passiv & aktiv"
+    },
+    {
+      "id": "vesikeltransport",
+      "label": "Endo- & Exozytose"
+    },
+    {
+      "id": "vergleich",
+      "label": "Vergleich & Merksätze"
+    }
+  ],
+  "modes": [
+    {
+      "id": "practice",
+      "label": "Übung",
+      "description": "Übung: Viele passende Fragen zum Wiederholen der Zelltransport-Begriffe."
+    },
+    {
+      "id": "exam",
+      "label": "Prüfung",
+      "description": "Prüfung: Gemischte Fragen wie in einer kurzen Lernkontrolle zu Zelltransport."
+    }
+  ],
+  "examBlueprint": {
+    "all": {
+      "grundlagen": 2,
+      "diffusion": 3,
+      "osmose": 3,
+      "passiv-aktiv": 3,
+      "vesikeltransport": 3,
+      "vergleich": 2
+    },
+    "grundlagen": {
+      "grundlagen": 8
+    },
+    "diffusion": {
+      "diffusion": 8
+    },
+    "osmose": {
+      "osmose": 8
+    },
+    "passiv-aktiv": {
+      "passiv-aktiv": 8
+    },
+    "vesikeltransport": {
+      "vesikeltransport": 8
+    },
+    "vergleich": {
+      "vergleich": 8
+    }
+  },
+  "questions": [
+    {
+      "id": "grundlagen-1",
+      "topic": "grundlagen",
+      "type": "mc",
+      "points": 1,
+      "level": "easy",
+      "prompt": "Über welche Struktur findet der Stofftransport in und aus der Zelle hauptsächlich statt?",
+      "explanationCorrect": "Richtig. Die Zellmembran grenzt die Zelle ab und reguliert, welche Stoffe hinein- oder hinausgelangen.",
+      "explanationWrong": "Falsch. Beim Zelltransport ist vor allem die Zellmembran entscheidend, weil Stoffe diese Grenze überwinden müssen.",
+      "options": [
+        "Zellmembran",
+        "Zellkern",
+        "Ribosom",
+        "Chromosom"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "grundlagen-2",
+      "topic": "grundlagen",
+      "type": "mc",
+      "points": 1,
+      "level": "easy",
+      "prompt": "Welche Stoffe müssen Zellen zum Beispiel aufnehmen oder abgeben?",
+      "explanationCorrect": "Richtig. Wasser, Sauerstoff, Nährstoffe, Ionen und Abfallstoffe sind typische Beispiele für Zelltransport.",
+      "explanationWrong": "Falsch. Zellen transportieren unter anderem Wasser, Sauerstoff, Nährstoffe, Ionen und Abfallstoffe.",
+      "options": [
+        "Wasser, Sauerstoff, Nährstoffe, Ionen und Abfallstoffe",
+        "Nur DNA und Chromosomen",
+        "Nur feste Nahrung wie ein Tier",
+        "Nur Licht und Wärme"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "grundlagen-3",
+      "topic": "grundlagen",
+      "type": "mc",
+      "points": 1,
+      "level": "easy",
+      "prompt": "Welche zwei Hauptarten von Zelltransport gibt es?",
+      "explanationCorrect": "Richtig. Man unterscheidet vor allem passiven Transport ohne ATP und aktiven Transport mit ATP.",
+      "explanationWrong": "Falsch. Die Grundunterscheidung lautet passiver Transport und aktiver Transport.",
+      "options": [
+        "Passiver Transport und aktiver Transport",
+        "Zellatmung und Fotosynthese",
+        "Mitose und Meiose",
+        "Verdauung und Atmung"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "grundlagen-4",
+      "topic": "grundlagen",
+      "type": "mc",
+      "points": 2,
+      "level": "medium",
+      "prompt": "Was bedeutet ATP im Zusammenhang mit Zelltransport am ehesten?",
+      "explanationCorrect": "Richtig. ATP steht hier für die Energie, die die Zelle für aktiven Transport benötigt.",
+      "explanationWrong": "Falsch. ATP ist in diesem Thema wichtig, weil aktiver Transport Energie benötigt.",
+      "options": [
+        "Energie für bestimmte Transportvorgänge",
+        "Ein Membranloch für Wasser",
+        "Ein anderes Wort für Sauerstoff",
+        "Ein Abfallstoff der Osmose"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "diffusion-1",
+      "topic": "diffusion",
+      "type": "mc",
+      "points": 1,
+      "level": "easy",
+      "prompt": "Wohin bewegen sich Teilchen bei der Diffusion?",
+      "explanationCorrect": "Richtig. Bei der Diffusion wandern Teilchen vom Bereich hoher Konzentration zum Bereich niedriger Konzentration.",
+      "explanationWrong": "Falsch. Diffusion läuft entlang des Konzentrationsgefälles: von hoch nach niedrig.",
+      "options": [
+        "Von hoher zu niedriger Konzentration",
+        "Von niedriger zu hoher Konzentration",
+        "Immer nur durch ATP",
+        "Nur durch Vesikel"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "diffusion-2",
+      "topic": "diffusion",
+      "type": "mc",
+      "points": 1,
+      "level": "easy",
+      "prompt": "Was entsteht am Ende der Diffusion, wenn genug Zeit vergeht?",
+      "explanationCorrect": "Richtig. Die Teilchen verteilen sich, bis ein Konzentrationsausgleich entsteht.",
+      "explanationWrong": "Falsch. Ziel der Diffusion ist kein Konzentrationsunterschied, sondern ein Konzentrationsausgleich.",
+      "options": [
+        "Ein Konzentrationsausgleich",
+        "Ein ATP-Überschuss",
+        "Ein neues Vesikel",
+        "Eine Zellteilung"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "diffusion-3",
+      "topic": "diffusion",
+      "type": "mc",
+      "points": 1,
+      "level": "easy",
+      "prompt": "Welches Beispiel passt zur Diffusion?",
+      "explanationCorrect": "Richtig. Parfüm verteilt sich von einem Bereich hoher Konzentration im Raum weiter nach außen.",
+      "explanationWrong": "Falsch. Das klassische Beispiel ist Parfüm, das sich im Raum verteilt.",
+      "options": [
+        "Parfüm verteilt sich im Raum",
+        "Ein Vesikel verschmilzt mit der Membran",
+        "Eine Zelle frisst ein Bakterium",
+        "Eine Pumpe transportiert Ionen gegen das Gefälle"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "diffusion-4",
+      "topic": "diffusion",
+      "type": "mc",
+      "points": 2,
+      "level": "medium",
+      "prompt": "Welche Aussage zur Diffusion stimmt?",
+      "explanationCorrect": "Richtig. Diffusion ist passiv, läuft entlang des Konzentrationsgefälles und benötigt kein ATP.",
+      "explanationWrong": "Falsch. Diffusion braucht keine Energie und läuft von hoher zu niedriger Konzentration.",
+      "options": [
+        "Sie benötigt keine Energie und ist passiver Transport",
+        "Sie benötigt immer ATP",
+        "Sie bewegt Wasser nur durch eine semipermeable Membran",
+        "Sie ist die Aufnahme großer fester Teilchen"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "diffusion-5",
+      "topic": "diffusion",
+      "type": "mc",
+      "points": 2,
+      "level": "medium",
+      "prompt": "Was bedeutet Konzentrationsgefälle?",
+      "explanationCorrect": "Richtig. Ein Konzentrationsgefälle beschreibt einen Unterschied zwischen hoher und niedriger Konzentration.",
+      "explanationWrong": "Falsch. Konzentrationsgefälle bedeutet, dass an einem Ort mehr Teilchen sind als an einem anderen.",
+      "options": [
+        "Ein Unterschied zwischen hoher und niedriger Konzentration",
+        "Ein Loch in der Zellmembran",
+        "Eine Form von ATP",
+        "Eine Flüssigkeit ohne gelöste Stoffe"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "osmose-1",
+      "topic": "osmose",
+      "type": "mc",
+      "points": 1,
+      "level": "easy",
+      "prompt": "Welcher Stoff bewegt sich bei der Osmose?",
+      "explanationCorrect": "Richtig. Osmose beschreibt die Bewegung von Wasser durch eine semipermeable Membran.",
+      "explanationWrong": "Falsch. Bei Osmose geht es um Wasser, nicht um Proteine, Glucose oder Sauerstoff allgemein.",
+      "options": [
+        "Wasser",
+        "Proteine",
+        "Glucose",
+        "DNA"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "osmose-2",
+      "topic": "osmose",
+      "type": "mc",
+      "points": 1,
+      "level": "easy",
+      "prompt": "Welche Struktur wird für Osmose benötigt?",
+      "explanationCorrect": "Richtig. Osmose braucht eine semipermeable Membran, durch die Wasser wandern kann.",
+      "explanationWrong": "Falsch. Für Osmose ist eine semipermeable Membran notwendig.",
+      "options": [
+        "Semipermeable Membran",
+        "Ribosom",
+        "Mitochondrium",
+        "Zellkern"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "osmose-3",
+      "topic": "osmose",
+      "type": "mc",
+      "points": 2,
+      "level": "medium",
+      "prompt": "Was bedeutet semipermeabel?",
+      "explanationCorrect": "Richtig. Semipermeabel bedeutet halbdurchlässig: Manche Stoffe können hindurch, andere nicht.",
+      "explanationWrong": "Falsch. Semipermeabel heißt halbdurchlässig, also nicht für alle Stoffe gleich durchlässig.",
+      "options": [
+        "Halbdurchlässig",
+        "Vollständig undurchlässig",
+        "Energieverbrauchend",
+        "Nur für ATP gebaut"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "osmose-4",
+      "topic": "osmose",
+      "type": "mc",
+      "points": 2,
+      "level": "medium",
+      "prompt": "Von wo nach wo wandert Wasser bei der Osmose?",
+      "explanationCorrect": "Richtig. Wasser wandert von hoher Wasserkonzentration zu niedriger Wasserkonzentration.",
+      "explanationWrong": "Falsch. Bei Osmose bewegt sich Wasser von Bereichen mit hoher Wasserkonzentration zu Bereichen mit niedriger Wasserkonzentration.",
+      "options": [
+        "Von hoher Wasserkonzentration zu niedriger Wasserkonzentration",
+        "Von niedriger Wasserkonzentration zu hoher Wasserkonzentration",
+        "Immer von salzig nach nicht salzig",
+        "Immer gegen das Konzentrationsgefälle mit ATP"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "osmose-5",
+      "topic": "osmose",
+      "type": "mc",
+      "points": 1,
+      "level": "easy",
+      "prompt": "Welches Beispiel passt zur Osmose?",
+      "explanationCorrect": "Richtig. Rosinen können in Wasser aufquellen, weil Wasser durch Osmose aufgenommen wird.",
+      "explanationWrong": "Falsch. Ein typisches Osmose-Beispiel sind Rosinen, die in Wasser aufquellen.",
+      "options": [
+        "Rosinen quellen in Wasser auf",
+        "Parfüm verteilt sich im Raum",
+        "Hormone werden ausgeschleust",
+        "Weiße Blutkörperchen fressen Bakterien"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "osmose-6",
+      "topic": "osmose",
+      "type": "mc",
+      "points": 2,
+      "level": "medium",
+      "prompt": "Welche Aussage beschreibt Osmose am besten?",
+      "explanationCorrect": "Richtig. Osmose ist Wasserbewegung durch eine semipermeable Membran und gehört zum passiven Transport.",
+      "explanationWrong": "Falsch. Osmose ist kein ATP-Transport, sondern passive Wasserbewegung durch eine semipermeable Membran.",
+      "options": [
+        "Wasser bewegt sich passiv durch eine semipermeable Membran",
+        "Ionen werden mit ATP gegen das Gefälle gepumpt",
+        "Feste Teilchen werden gefressen",
+        "Stoffe werden aus Vesikeln nach außen abgegeben"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "passiv-aktiv-1",
+      "topic": "passiv-aktiv",
+      "type": "mc",
+      "points": 1,
+      "level": "easy",
+      "prompt": "Welche Transportart benötigt ATP?",
+      "explanationCorrect": "Richtig. Aktiver Transport benötigt ATP, weil er gegen das Konzentrationsgefälle laufen kann.",
+      "explanationWrong": "Falsch. ATP wird beim aktiven Transport benötigt.",
+      "options": [
+        "Aktiver Transport",
+        "Diffusion",
+        "Osmose",
+        "Erleichterte Diffusion"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "passiv-aktiv-2",
+      "topic": "passiv-aktiv",
+      "type": "mc",
+      "points": 1,
+      "level": "easy",
+      "prompt": "Welche Transportart gehört zum passiven Transport?",
+      "explanationCorrect": "Richtig. Diffusion ist passiver Transport, weil sie kein ATP benötigt.",
+      "explanationWrong": "Falsch. Diffusion gehört zum passiven Transport.",
+      "options": [
+        "Diffusion",
+        "Exozytose",
+        "Aktiver Transport",
+        "Endozytose"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "passiv-aktiv-3",
+      "topic": "passiv-aktiv",
+      "type": "mc",
+      "points": 2,
+      "level": "medium",
+      "prompt": "Welche Aussage zu aktivem Transport stimmt?",
+      "explanationCorrect": "Richtig. Aktiver Transport läuft gegen das Konzentrationsgefälle und benötigt ATP.",
+      "explanationWrong": "Falsch. Aktiver Transport benötigt ATP und kann Stoffe gegen das Konzentrationsgefälle bewegen.",
+      "options": [
+        "Er läuft gegen das Konzentrationsgefälle",
+        "Er ist immer Osmose",
+        "Er benötigt nie ATP",
+        "Er kann nur Wasser transportieren"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "passiv-aktiv-4",
+      "topic": "passiv-aktiv",
+      "type": "mc",
+      "points": 2,
+      "level": "medium",
+      "prompt": "Welche Richtung passt zum aktiven Transport?",
+      "explanationCorrect": "Richtig. Aktiver Transport kann Stoffe von niedriger zu hoher Konzentration bewegen.",
+      "explanationWrong": "Falsch. Aktiver Transport läuft gegen das Gefälle, also von niedriger zu hoher Konzentration.",
+      "options": [
+        "Niedrige Konzentration zu hoher Konzentration",
+        "Hohe Konzentration zu niedriger Konzentration",
+        "Nur von außen nach innen",
+        "Nur von innen nach außen"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "passiv-aktiv-5",
+      "topic": "passiv-aktiv",
+      "type": "mc",
+      "points": 2,
+      "level": "medium",
+      "prompt": "Was ist ein Beispiel für aktiven Transport?",
+      "explanationCorrect": "Richtig. Die Natrium-Kalium-Pumpe ist ein typisches Beispiel für aktiven Transport.",
+      "explanationWrong": "Falsch. Die Natrium-Kalium-Pumpe ist das typische Beispiel für aktiven Transport.",
+      "options": [
+        "Natrium-Kalium-Pumpe",
+        "Parfüm verteilt sich im Raum",
+        "Rosinen quellen in Wasser auf",
+        "Sauerstoff verteilt sich ohne ATP"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "passiv-aktiv-6",
+      "topic": "passiv-aktiv",
+      "type": "mc",
+      "points": 2,
+      "level": "medium",
+      "prompt": "Was ist erleichterte Diffusion?",
+      "explanationCorrect": "Richtig. Erleichterte Diffusion ist passiver Transport über Kanalproteine.",
+      "explanationWrong": "Falsch. Erleichterte Diffusion ist passiv und läuft über Kanalproteine.",
+      "options": [
+        "Passiver Transport über Kanalproteine",
+        "Aktiver Transport mit Vesikeln",
+        "Osmose ohne Membran",
+        "Exozytose mit ATP-Produktion"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "vesikel-1",
+      "topic": "vesikeltransport",
+      "type": "mc",
+      "points": 1,
+      "level": "easy",
+      "prompt": "Was bedeutet Endozytose?",
+      "explanationCorrect": "Richtig. Endozytose bedeutet Aufnahme größerer Stoffe in die Zelle.",
+      "explanationWrong": "Falsch. Endozytose ist die Aufnahme größerer Stoffe in die Zelle.",
+      "options": [
+        "Aufnahme größerer Stoffe in die Zelle",
+        "Abgabe von Stoffen aus der Zelle",
+        "Wasserbewegung durch eine Membran",
+        "Teilchenbewegung von hoch nach niedrig"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "vesikel-2",
+      "topic": "vesikeltransport",
+      "type": "mc",
+      "points": 2,
+      "level": "medium",
+      "prompt": "Was passiert bei der Endozytose mit der Zellmembran?",
+      "explanationCorrect": "Richtig. Die Zellmembran stülpt sich ein und bildet ein Vesikel.",
+      "explanationWrong": "Falsch. Bei der Endozytose stülpt sich die Zellmembran ein und schnürt ein Vesikel ab.",
+      "options": [
+        "Sie stülpt sich ein und bildet ein Vesikel",
+        "Sie löst sich vollständig auf",
+        "Sie bildet einen Zellkern",
+        "Sie produziert ATP"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "vesikel-3",
+      "topic": "vesikeltransport",
+      "type": "mc",
+      "points": 1,
+      "level": "easy",
+      "prompt": "Was passiert bei Exozytose?",
+      "explanationCorrect": "Richtig. Bei Exozytose verschmilzt ein Vesikel mit der Zellmembran und Stoffe werden nach außen abgegeben.",
+      "explanationWrong": "Falsch. Exozytose bedeutet Stoffabgabe aus der Zelle.",
+      "options": [
+        "Stoffe verlassen die Zelle",
+        "Stoffe gelangen in den Zellkern",
+        "Wasser diffundiert durch eine Membran",
+        "ATP wird als Abfallstoff ausgeschieden"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "vesikel-4",
+      "topic": "vesikeltransport",
+      "type": "mc",
+      "points": 1,
+      "level": "easy",
+      "prompt": "Welche Stoffe können durch Exozytose abgegeben werden?",
+      "explanationCorrect": "Richtig. Hormone, Proteine und Neurotransmitter können durch Exozytose abgegeben werden.",
+      "explanationWrong": "Falsch. Typische Beispiele für Exozytose sind Hormone, Proteine und Neurotransmitter.",
+      "options": [
+        "Hormone, Proteine und Neurotransmitter",
+        "Nur Wasser",
+        "Nur Parfümteilchen",
+        "Nur Ribosomen"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "vesikel-5",
+      "topic": "vesikeltransport",
+      "type": "mc",
+      "points": 1,
+      "level": "easy",
+      "prompt": "Was bedeutet Phagozytose?",
+      "explanationCorrect": "Richtig. Phagozytose wird auch Zellfressen genannt und meint die Aufnahme großer fester Teilchen.",
+      "explanationWrong": "Falsch. Phagozytose bedeutet Zellfressen.",
+      "options": [
+        "Zellfressen",
+        "Zelltrinken",
+        "Zellatmung",
+        "Stoffabgabe"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "vesikel-6",
+      "topic": "vesikeltransport",
+      "type": "mc",
+      "points": 2,
+      "level": "medium",
+      "prompt": "Welches Beispiel passt zur Phagozytose?",
+      "explanationCorrect": "Richtig. Weiße Blutkörperchen können Krankheitserreger aufnehmen.",
+      "explanationWrong": "Falsch. Ein gutes Beispiel ist ein weißes Blutkörperchen, das einen Krankheitserreger aufnimmt.",
+      "options": [
+        "Weiße Blutkörperchen nehmen Krankheitserreger auf",
+        "Rosinen nehmen Wasser auf",
+        "Parfüm verteilt sich im Raum",
+        "Hormone verlassen die Zelle"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "vesikel-7",
+      "topic": "vesikeltransport",
+      "type": "mc",
+      "points": 1,
+      "level": "easy",
+      "prompt": "Wie nennt man die Aufnahme von Flüssigkeiten und gelösten Stoffen?",
+      "explanationCorrect": "Richtig. Pinozytose wird auch Zelltrinken genannt.",
+      "explanationWrong": "Falsch. Die Aufnahme von Flüssigkeiten heißt Pinozytose.",
+      "options": [
+        "Pinozytose",
+        "Exozytose",
+        "Diffusion",
+        "Zellatmung"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "vesikel-8",
+      "topic": "vesikeltransport",
+      "type": "mc",
+      "points": 2,
+      "level": "medium",
+      "prompt": "Welche Aussage zur Pinozytose stimmt?",
+      "explanationCorrect": "Richtig. Pinozytose nimmt Flüssigkeiten und gelöste Stoffe in kleinen Vesikeln auf.",
+      "explanationWrong": "Falsch. Pinozytose bedeutet Zelltrinken und arbeitet mit kleinen Vesikeln.",
+      "options": [
+        "Flüssigkeiten werden in kleinen Vesikeln aufgenommen",
+        "Feste Bakterien werden immer ausgeschieden",
+        "Wasser diffundiert ohne Membran",
+        "ATP wird ohne Transport hergestellt"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "vergleich-1",
+      "topic": "vergleich",
+      "type": "mc",
+      "points": 2,
+      "level": "medium",
+      "prompt": "Welche Zuordnung ist richtig?",
+      "explanationCorrect": "Richtig. Diffusion bedeutet Teilchen wandern, Osmose bedeutet Wasser wandert.",
+      "explanationWrong": "Falsch. Der Merksatz lautet: Diffusion = Teilchen wandern, Osmose = Wasser wandert.",
+      "options": [
+        "Diffusion = Teilchen wandern, Osmose = Wasser wandert",
+        "Diffusion = Wasser wandert, Osmose = ATP-Pumpe",
+        "Diffusion = Zellfressen, Osmose = Stoffe raus",
+        "Diffusion = Vesikel, Osmose = Zellkern"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "vergleich-2",
+      "topic": "vergleich",
+      "type": "mc",
+      "points": 2,
+      "level": "medium",
+      "prompt": "Welche Transportart passt zu 'Stoffe raus'?",
+      "explanationCorrect": "Richtig. Exozytose bedeutet, dass Stoffe aus der Zelle abgegeben werden.",
+      "explanationWrong": "Falsch. 'Stoffe raus' ist der Merksatz für Exozytose.",
+      "options": [
+        "Exozytose",
+        "Endozytose",
+        "Pinozytose",
+        "Osmose"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "vergleich-3",
+      "topic": "vergleich",
+      "type": "mc",
+      "points": 2,
+      "level": "medium",
+      "prompt": "Welche Transportart passt zu 'Stoffe rein'?",
+      "explanationCorrect": "Richtig. Endozytose bedeutet Aufnahme von Stoffen in die Zelle.",
+      "explanationWrong": "Falsch. 'Stoffe rein' gehört zur Endozytose.",
+      "options": [
+        "Endozytose",
+        "Exozytose",
+        "Diffusion",
+        "Aktiver Transport"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "vergleich-4",
+      "topic": "vergleich",
+      "type": "mc",
+      "points": 2,
+      "level": "medium",
+      "prompt": "Welche Zeile in der Vergleichstabelle wäre richtig?",
+      "explanationCorrect": "Richtig. Osmose braucht kein ATP und beschreibt Wasserbewegung.",
+      "explanationWrong": "Falsch. Osmose ist passiv, benötigt kein ATP und beschreibt Wasserbewegung.",
+      "options": [
+        "Osmose: kein ATP, Wasserbewegung, Beispiel Kartoffel",
+        "Diffusion: ATP nötig, niedrig zu hoch, Beispiel Pumpe",
+        "Aktiver Transport: kein ATP, hoch zu niedrig, Beispiel Parfüm",
+        "Exozytose: kein ATP, Wasserbewegung, Beispiel Rosinen"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "vergleich-5",
+      "topic": "vergleich",
+      "type": "mc",
+      "points": 2,
+      "level": "medium",
+      "prompt": "Welche Kombination gehört vollständig zum passiven Transport?",
+      "explanationCorrect": "Richtig. Diffusion, Osmose und erleichterte Diffusion sind passive Transportarten.",
+      "explanationWrong": "Falsch. Passiver Transport umfasst Diffusion, Osmose und erleichterte Diffusion.",
+      "options": [
+        "Diffusion, Osmose und erleichterte Diffusion",
+        "Endozytose, Exozytose und Natrium-Kalium-Pumpe",
+        "Phagozytose, Pinozytose und Exozytose",
+        "Aktiver Transport, ATP und Vesikelabgabe"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "vergleich-6",
+      "topic": "vergleich",
+      "type": "mc",
+      "points": 2,
+      "level": "medium",
+      "prompt": "Welche Transportarten benötigen nach deiner Tabelle ATP?",
+      "explanationCorrect": "Richtig. Aktiver Transport, Endozytose und Exozytose benötigen ATP.",
+      "explanationWrong": "Falsch. In deiner Übersicht brauchen aktiver Transport, Endozytose und Exozytose ATP.",
+      "options": [
+        "Aktiver Transport, Endozytose und Exozytose",
+        "Diffusion, Osmose und erleichterte Diffusion",
+        "Nur Diffusion und Osmose",
+        "Nur Parfümverteilung und Wasserbewegung"
+      ],
+      "correctIndex": 0
+    }
+  ]
+}

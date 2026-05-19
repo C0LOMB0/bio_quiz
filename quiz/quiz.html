@@ -1,0 +1,1826 @@
+﻿<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bio & JSON Quiz</title>
+  <style>
+    :root {
+      --bg: #07111f;
+      --bg-soft: #0c1830;
+      --panel: rgba(11, 24, 45, 0.88);
+      --panel-2: rgba(18, 37, 68, 0.82);
+      --line: rgba(145, 186, 255, 0.2);
+      --text: #f5f8ff;
+      --muted: #a8b6d6;
+      --accent: #65f0c8;
+      --accent-2: #7db9ff;
+      --warning: #ffb86b;
+      --danger: #ff6f91;
+      --success: #68f59a;
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+      --radius: 24px;
+      --radius-sm: 16px;
+      --font: "Trebuchet MS", "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(125, 185, 255, 0.22), transparent 34%),
+        radial-gradient(circle at 100% 20%, rgba(101, 240, 200, 0.18), transparent 25%),
+        radial-gradient(circle at 50% 100%, rgba(255, 111, 145, 0.16), transparent 28%),
+        linear-gradient(160deg, #04101d 0%, #0a1528 42%, #111f38 100%);
+      color: var(--text);
+      font-family: var(--font);
+    }
+
+    body {
+      padding: 20px;
+    }
+
+    .app {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      gap: 18px;
+    }
+
+    .hero,
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+    }
+
+    .hero {
+      overflow: hidden;
+      position: relative;
+      padding: 28px;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(120deg, rgba(125, 185, 255, 0.18), transparent 34%),
+        linear-gradient(300deg, rgba(101, 240, 200, 0.12), transparent 35%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.4fr 0.9fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--accent);
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    h1, h2, h3, p {
+      margin: 0;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 4rem);
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      max-width: 9ch;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.02rem;
+      line-height: 1.55;
+      max-width: 60ch;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .stat {
+      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.3rem;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, rgba(16, 36, 69, 0.88), rgba(8, 19, 37, 0.92));
+      border: 1px solid rgba(125, 185, 255, 0.2);
+      border-radius: 26px;
+      padding: 20px;
+      min-height: 100%;
+      display: grid;
+      gap: 16px;
+      align-content: start;
+    }
+
+    .hero-card .badge {
+      width: fit-content;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(101, 240, 200, 0.12);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .fun-list {
+      display: grid;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .fun-list div {
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .panel {
+      padding: 20px;
+    }
+
+    .panel-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .panel-title h2 {
+      font-size: 1.05rem;
+      letter-spacing: 0.01em;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .chips,
+    .choice-list,
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chip,
+    .toggle,
+    .btn,
+    .choice,
+    .small-btn {
+      border: 1px solid transparent;
+      border-radius: 16px;
+      transition: 0.18s ease;
+      font: inherit;
+    }
+
+    .chip,
+    .toggle,
+    .small-btn {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      cursor: pointer;
+      padding: 11px 14px;
+    }
+
+    .chip:hover,
+    .toggle:hover,
+    .small-btn:hover,
+    .choice:hover {
+      transform: translateY(-1px);
+      border-color: rgba(125, 185, 255, 0.45);
+    }
+
+    .chip.active,
+    .toggle.active {
+      background: linear-gradient(135deg, rgba(101, 240, 200, 0.18), rgba(125, 185, 255, 0.18));
+      border-color: rgba(101, 240, 200, 0.55);
+      color: #ffffff;
+    }
+
+    .section {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section h3 {
+      font-size: 0.95rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .btn {
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #04101d;
+      font-weight: 800;
+      padding: 15px 18px;
+      width: 100%;
+      box-shadow: 0 10px 25px rgba(101, 240, 200, 0.22);
+    }
+
+    .btn.secondary {
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text);
+      box-shadow: none;
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .btn:disabled,
+    .small-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .pill-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .pill {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .question-card {
+      display: grid;
+      gap: 16px;
+    }
+
+    .progress-wrap {
+      display: grid;
+      gap: 10px;
+    }
+
+    .progress-line {
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--warning));
+      transition: width 0.35s ease;
+    }
+
+    .question-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: start;
+      flex-wrap: wrap;
+    }
+
+    .question-meta {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .question-badge {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .question-text {
+      font-size: clamp(1.25rem, 2.1vw, 1.8rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .question-subtext {
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 0.98rem;
+    }
+
+    .choice-list {
+      display: grid;
+    }
+
+    .choice {
+      text-align: left;
+      width: 100%;
+      padding: 16px 18px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .choice strong {
+      display: inline-flex;
+      width: 30px;
+      height: 30px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      margin-right: 10px;
+    }
+
+    .choice.selected {
+      border-color: rgba(125, 185, 255, 0.5);
+      background: linear-gradient(135deg, rgba(125, 185, 255, 0.18), rgba(255, 255, 255, 0.07));
+    }
+
+    .choice.correct {
+      border-color: rgba(104, 245, 154, 0.65);
+      background: linear-gradient(135deg, rgba(104, 245, 154, 0.18), rgba(255, 255, 255, 0.06));
+    }
+
+    .choice.wrong {
+      border-color: rgba(255, 111, 145, 0.6);
+      background: linear-gradient(135deg, rgba(255, 111, 145, 0.18), rgba(255, 255, 255, 0.05));
+    }
+
+    .tinder-wrap {
+      display: grid;
+      gap: 14px;
+    }
+
+    .tinder-hint {
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.5;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .tinder-stage {
+      position: relative;
+      min-height: 260px;
+      display: grid;
+      place-items: center;
+      padding: 8px;
+    }
+
+    .tinder-card {
+      width: min(100%, 560px);
+      min-height: 240px;
+      padding: 22px;
+      border-radius: 28px;
+      background: linear-gradient(180deg, rgba(20, 43, 81, 0.95), rgba(11, 25, 48, 0.96));
+      border: 1px solid rgba(125, 185, 255, 0.28);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.28);
+      cursor: grab;
+      user-select: none;
+      touch-action: pan-y;
+      transform: translateX(0) rotate(0deg);
+      transition: transform 0.18s ease, opacity 0.18s ease, border-color 0.18s ease;
+      display: grid;
+      gap: 14px;
+      align-content: start;
+    }
+
+    .tinder-card.dragging {
+      transition: none;
+      cursor: grabbing;
+    }
+
+    .tinder-card .choice-label {
+      width: fit-content;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--muted);
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .tinder-card .choice-body {
+      font-size: 1.18rem;
+      line-height: 1.45;
+    }
+
+    .tinder-card .choice-meta {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .tinder-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .tinder-btn {
+      min-width: 160px;
+    }
+
+    .answer-panel {
+      display: grid;
+      gap: 12px;
+    }
+
+    .input-wrap {
+      display: grid;
+      gap: 10px;
+    }
+
+    .input-wrap label {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .answer-input {
+      width: 100%;
+      padding: 16px 18px;
+      border-radius: 16px;
+      border: 1px solid rgba(125, 185, 255, 0.28);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font: inherit;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .answer-input:focus {
+      border-color: rgba(101, 240, 200, 0.7);
+      box-shadow: 0 0 0 4px rgba(101, 240, 200, 0.08);
+    }
+
+    .feedback {
+      display: none;
+      gap: 12px;
+      margin-top: 8px;
+      padding: 18px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: var(--panel-2);
+    }
+
+    .feedback.show {
+      display: grid;
+    }
+
+    .feedback-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .feedback-state {
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .feedback-state.correct {
+      color: var(--success);
+    }
+
+    .feedback-state.wrong {
+      color: var(--danger);
+    }
+
+    .feedback-points {
+      color: var(--warning);
+      font-weight: 800;
+    }
+
+    .feedback-box {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      padding: 14px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+
+    .feedback-box small {
+      display: block;
+      color: var(--muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .small-btn {
+      padding: 12px 16px;
+      min-width: 140px;
+    }
+
+    .small-btn.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #05111f;
+      font-weight: 800;
+      border: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .result-card {
+      padding: 18px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .result-card strong {
+      display: block;
+      font-size: clamp(1.4rem, 3vw, 2.2rem);
+      margin-top: 8px;
+    }
+
+    .result-card span {
+      color: var(--muted);
+    }
+
+    .summary-box {
+      margin-top: 16px;
+      padding: 18px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.03));
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      display: grid;
+      gap: 10px;
+    }
+
+    .summary-box p {
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .review-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .review-item {
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      display: grid;
+      gap: 8px;
+    }
+
+    .review-item.correct {
+      border-color: rgba(104, 245, 154, 0.28);
+    }
+
+    .review-item.wrong {
+      border-color: rgba(255, 111, 145, 0.28);
+    }
+
+    .review-item small {
+      color: var(--muted);
+    }
+
+    .footer-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 6px;
+    }
+
+    @media (max-width: 940px) {
+      .hero-grid,
+      .grid,
+      .result-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 12px;
+      }
+
+      .hero,
+      .panel {
+        border-radius: 22px;
+        padding: 16px;
+      }
+
+      h1 {
+        max-width: none;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .question-head {
+        flex-direction: column;
+      }
+
+      .actions .small-btn,
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Bio Quiz</div>
+          <h1>Quizdatei wählen, Stoff starten.</h1>
+          <p>
+            Einfach öffnen, Thema wählen und loslegen. Das Quiz läuft direkt auf dem Handy oder PC,
+            macht aus trockenem Lernstoff ein deutlich weniger trockenes Spiel und sagt dir nach jeder Frage
+            sofort, ob du richtig liegst oder fachlich gerade auf dünnem Eis unterwegs bist.
+          </p>
+          <div class="stats">
+            <div class="stat">
+              <strong id="questionCountStat">0</strong>
+              <span>Fragen im Pool</span>
+            </div>
+            <div class="stat">
+            <strong id="dataSourceStat">JSON</strong>
+            <span>Läuft direkt auf Handy und PC</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="badge">Was drin ist</div>
+          <div class="fun-list">
+            <div>Fragen kommen aus auswählbaren JSON-Dateien im gleichen Ordner.</div>
+            <div>Nach jeder Antwort sofort Feedback: warum richtig oder warum komplett daneben.</div>
+            <div>Prüfungsmodus mit gemischten, repräsentativen Fragen statt stumpf immer derselben Reihenfolge.</div>
+            <div>Deutsches Notensystem, Feedback und Review bleiben dabei.</div>
+            <div>Tinder-Modus: Antworten wischen. Links weiter, rechts nehmen. Pädagogisch fragwürdig, aber stark.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid">
+      <aside class="panel">
+        <div class="panel-title">
+          <h2>Quiz Setup</h2>
+          <span class="muted" id="highscoreLabel">Highscore: -</span>
+        </div>
+
+
+        <div class="section">
+          <h3>Fragensatz</h3>
+          <select class="answer-input" id="quizFileSelect" aria-label="JSON-Fragensatz auswählen">
+            <option value="bio-zelltransport-fragen.json">Bio Zelltransport</option>
+          </select>
+          <div class="toolbar">
+            <button class="small-btn" id="loadSelectedFileBtn" type="button">JSON laden</button>
+            <label class="small-btn" for="quizFileInput">Datei wählen</label>
+            <input id="quizFileInput" type="file" accept=".json,application/json" class="hidden" />
+          </div>
+          <p class="muted" id="dataStatus">Noch kein Fragensatz geladen.</p>
+        </div>
+
+        <div class="section">
+          <h3>Modus</h3>
+          <div class="chips" id="modeChips"></div>
+        </div>
+
+        <div class="section">
+          <h3>Themen</h3>
+          <div class="chips" id="topicChips"></div>
+        </div>
+
+        <div class="section">
+          <h3>Optionen</h3>
+          <div class="toolbar">
+            <button class="toggle active" id="soundToggle" type="button">Sounds an</button>
+            <button class="toggle active" id="sassyToggle" type="button">Sarkasmus an</button>
+            <button class="toggle" id="tinderToggle" type="button">Tinder-Modus aus</button>
+          </div>
+        </div>
+
+        <div class="section">
+          <h3>Start</h3>
+          <button class="btn" id="startBtn" type="button">Quiz starten</button>
+          <button class="btn secondary" id="reshuffleBtn" type="button">Neue Mischung vorbereiten</button>
+        </div>
+
+        <div class="section">
+          <h3>Modi kurz erklärt</h3>
+          <p class="muted" id="modeDescription">
+            Übung: Alle oder viele passende Fragen, direkt zum Trainieren.
+          </p>
+        </div>
+      </aside>
+
+      <main class="panel">
+        <div id="idleScreen">
+          <div class="panel-title">
+            <h2>Bereit für Lernschmerzen?</h2>
+            <span class="muted">Wähl Themen und Modus links.</span>
+          </div>
+          <div class="summary-box">
+            <p>
+              Im <strong>Übungsmodus</strong> kannst du alles oder nur einzelne Themen trainieren.
+              Im <strong>Prüfungsmodus</strong> bekommst du eine gemischte, klassenarbeitsnahe Auswahl,
+              die jedes Mal neu zusammengestellt wird.
+            </p>
+            <p>
+              Nach jeder Frage siehst du sofort, ob deine Antwort stimmt, wie viele Punkte du bekommst
+              und warum die Lösung korrekt ist. Wenn du falsch liegst, wird das auch erklärt. Sehr nett.
+              Oder leicht bissig. Je nach Einstellung.
+            </p>
+          </div>
+        </div>
+
+        <div id="quizScreen" class="hidden">
+          <div class="topbar">
+            <div class="pill-row">
+              <div class="pill" id="modePill">Modus: -</div>
+              <div class="pill" id="topicPill">Thema: -</div>
+              <div class="pill" id="scorePill">Punkte: 0</div>
+            </div>
+            <div class="pill-row">
+              <div class="pill" id="questionPill">Frage 1/1</div>
+            </div>
+          </div>
+
+          <div class="question-card">
+            <div class="progress-wrap">
+              <div class="progress-line"><div class="progress-bar" id="progressBar"></div></div>
+            </div>
+
+            <div class="question-head">
+              <div>
+                <div class="question-meta">
+                  <span class="question-badge" id="questionTopicBadge">Thema</span>
+                  <span class="question-badge" id="questionPointsBadge">0 Punkte</span>
+                  <span class="question-badge" id="questionTypeBadge">Typ</span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h2 class="question-text" id="questionText"></h2>
+              <p class="question-subtext" id="questionSubtext"></p>
+            </div>
+
+            <div id="choiceContainer" class="choice-list"></div>
+
+            <div id="inputContainer" class="input-wrap hidden">
+              <label id="inputLabel" for="numericAnswer">Deine Antwort</label>
+              <input class="answer-input" id="numericAnswer" type="text" inputmode="decimal" autocomplete="off" />
+            </div>
+
+            <div class="actions">
+              <button class="small-btn primary" id="submitBtn" type="button">Antwort prüfen</button>
+              <button class="small-btn hidden" id="nextBtn" type="button">Nächste Frage</button>
+              <button class="small-btn" id="quitBtn" type="button">Quiz beenden</button>
+            </div>
+
+            <div class="feedback" id="feedbackBox">
+              <div class="feedback-head">
+                <div class="feedback-state" id="feedbackState"></div>
+                <div class="feedback-points" id="feedbackPoints"></div>
+              </div>
+              <div class="feedback-box">
+                <small>Erklärung</small>
+                <div id="feedbackExplanation"></div>
+              </div>
+              <div class="feedback-box">
+                <small>Deine Antwort</small>
+                <div id="feedbackAnswer"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="resultScreen" class="hidden">
+          <div class="panel-title">
+            <h2>Auswertung</h2>
+            <span class="muted">So hätte das in der Klassenarbeit ausgesehen.</span>
+          </div>
+
+          <div class="result-grid">
+            <div class="result-card">
+              <span>Erreichte Punkte</span>
+              <strong id="resultPoints">0 / 0</strong>
+            </div>
+            <div class="result-card">
+              <span>Prozent</span>
+              <strong id="resultPercent">0 %</strong>
+            </div>
+            <div class="result-card">
+              <span>Note</span>
+              <strong id="resultGrade">-</strong>
+            </div>
+          </div>
+
+          <div class="summary-box">
+            <h3 id="resultTitle"></h3>
+            <p id="resultText"></p>
+          </div>
+
+          <div class="summary-box">
+            <h3>Kurze Analyse</h3>
+            <p id="resultBreakdown"></p>
+          </div>
+
+          <div class="actions" style="margin-top: 16px;">
+            <button class="small-btn primary" id="restartBtn" type="button">Nochmal spielen</button>
+            <button class="small-btn" id="reviewToggleBtn" type="button">Fragen-Review anzeigen</button>
+          </div>
+
+          <div class="review-list hidden" id="reviewList"></div>
+        </div>
+      </main>
+    </div>
+
+    <div class="footer-note">
+      Lokal teilbar als eine Datei. Wenn jemand das trotzdem verkackt, lag es vermutlich nicht an der Technik.
+    </div>
+  </div>
+
+  <script>
+    let topics = [{ id: "all", label: "Alles" }];
+    let modes = [
+          {
+                "id": "practice",
+                "label": "Übung",
+                "description": "Übung: Viele passende Fragen, direktes Wiederholen, perfekt zum Stoff reinhauen."
+          },
+          {
+                "id": "exam",
+                "label": "Prüfung",
+                "description": "Prüfung: Repräsentative, gemischte Klassenarbeitsfragen. Nicht immer dieselben. So gehört sich das."
+          }
+    ];
+    let questions = [];
+    let examBlueprint = { all: {} };
+    let activeDatasetName = "";
+    let manifestLoaded = false;
+
+    const defaultModes = [
+          {
+                "id": "practice",
+                "label": "Übung",
+                "description": "Übung: Viele passende Fragen, direktes Wiederholen, perfekt zum Stoff reinhauen."
+          },
+          {
+                "id": "exam",
+                "label": "Prüfung",
+                "description": "Prüfung: Repräsentative, gemischte Klassenarbeitsfragen. Nicht immer dieselben. So gehört sich das."
+          }
+    ];
+
+    function inferTopics(questionList) {
+      const seen = new Map();
+      questionList.forEach((question) => {
+        if (question.topic && !seen.has(question.topic)) seen.set(question.topic, question.topic.replace(/[-_]+/g, " "));
+      });
+      return [...seen.entries()].map(([id, label]) => ({ id, label }));
+    }
+
+    function buildDefaultBlueprint(questionList) {
+      const counts = {};
+      questionList.forEach((question) => { counts[question.topic] = Math.min((counts[question.topic] || 0) + 1, 8); });
+      const all = {};
+      Object.keys(counts).forEach((topicId) => { all[topicId] = Math.min(counts[topicId], 4); });
+      const blueprint = { all };
+      Object.keys(counts).forEach((topicId) => { blueprint[topicId] = { [topicId]: Math.min(counts[topicId], 8) }; });
+      return blueprint;
+    }
+
+    function normalizeQuestion(question, index) {
+      const normalized = { ...question };
+      normalized.id = String(normalized.id || `frage-${index + 1}`);
+      normalized.topic = String(normalized.topic || "allgemein");
+      normalized.type = normalized.type || (Array.isArray(normalized.options) ? "mc" : "numeric");
+      normalized.points = Number(normalized.points || 1);
+      normalized.prompt = String(normalized.prompt || `Frage ${index + 1}`);
+      normalized.explanationCorrect = normalized.explanationCorrect || "Richtig.";
+      normalized.explanationWrong = normalized.explanationWrong || "Leider falsch.";
+      if (normalized.type === "mc") {
+        normalized.options = Array.isArray(normalized.options) ? normalized.options.map(String) : [];
+        normalized.correctIndex = Number(normalized.correctIndex ?? normalized.answerIndex ?? 0);
+      } else {
+        normalized.answer = Number(String(normalized.answer ?? "").replace(",", "."));
+        normalized.tolerance = Number(normalized.tolerance ?? 0);
+      }
+      return normalized;
+    }
+
+    function normalizeDataset(raw, sourceName) {
+      const source = Array.isArray(raw) ? { questions: raw } : raw;
+      if (!source || !Array.isArray(source.questions)) throw new Error("Die JSON-Datei braucht ein questions-Array.");
+      const normalizedQuestions = source.questions.map(normalizeQuestion).filter((question) => {
+        if (question.type === "mc") return question.options.length > 0 && question.correctIndex >= 0 && question.correctIndex < question.options.length;
+        return !Number.isNaN(question.answer);
+      });
+      if (!normalizedQuestions.length) throw new Error("In der JSON-Datei wurden keine gültigen Fragen gefunden.");
+      const sourceTopics = Array.isArray(source.topics) && source.topics.length ? source.topics : inferTopics(normalizedQuestions);
+      return {
+        title: source.title || sourceName || "Fragensatz",
+        topics: [{ id: "all", label: "Alles" }, ...sourceTopics.filter((topic) => topic.id !== "all")],
+        modes: Array.isArray(source.modes) && source.modes.length ? source.modes : defaultModes,
+        examBlueprint: source.examBlueprint || buildDefaultBlueprint(normalizedQuestions),
+        questions: normalizedQuestions
+      };
+    }
+
+    function updateDatasetStatus(message, isError) {
+      if (!dataStatus) return;
+      dataStatus.textContent = message;
+      dataStatus.style.color = isError ? "var(--danger)" : "var(--muted)";
+    }
+
+    function updateQuestionCount() {
+      questionCountStat.textContent = String(questions.length);
+      if (dataSourceStat) dataSourceStat.textContent = activeDatasetName || "JSON";
+    }
+
+    function setDataset(raw, sourceName) {
+      const dataset = normalizeDataset(raw, sourceName);
+      topics = dataset.topics;
+      modes = dataset.modes;
+      questions = dataset.questions;
+      examBlueprint = dataset.examBlueprint;
+      activeDatasetName = dataset.title || sourceName || "Fragensatz";
+      state.topic = "all";
+      state.mode = modes[0] ? modes[0].id : "practice";
+      quizScreen.classList.add("hidden");
+      resultScreen.classList.add("hidden");
+      idleScreen.classList.remove("hidden");
+      renderModeChips();
+      renderTopicChips();
+      updateHighscoreLabel();
+      updateDatasetStatus(`Geladen: ${activeDatasetName} (${questions.length} Fragen)`, false);
+      updateQuestionCount();
+      startBtn.disabled = false;
+      reshuffleBtn.disabled = false;
+      modeDescription.textContent = modes[0] ? modes[0].description : "Fragensatz geladen.";
+    }
+
+    async function loadJsonFromUrl(fileName) {
+      updateDatasetStatus(`Lade ${fileName} ...`, false);
+      const response = await fetch(fileName, { cache: "no-store" });
+      if (!response.ok) throw new Error(`Konnte ${fileName} nicht laden.`);
+      setDataset(await response.json(), fileName);
+    }
+
+    async function loadManifest() {
+      if (manifestLoaded) return;
+      manifestLoaded = true;
+      try {
+        const response = await fetch("quiz-manifest.json", { cache: "no-store" });
+        if (!response.ok) return;
+        const manifest = await response.json();
+        const files = Array.isArray(manifest.files) ? manifest.files : [];
+        files.forEach((entry) => {
+          const file = typeof entry === "string" ? entry : entry.file;
+          if (!file || [...quizFileSelect.options].some((option) => option.value === file)) return;
+          const option = document.createElement("option");
+          option.value = file;
+          option.textContent = entry.label || file;
+          quizFileSelect.appendChild(option);
+        });
+      } catch (error) {
+        updateDatasetStatus("Dropdown-Autoladen klappt nur über einen lokalen Server. Datei wählen funktioniert trotzdem.", false);
+      }
+    }
+
+    async function loadSelectedDataset() {
+      try {
+        await loadJsonFromUrl(quizFileSelect.value);
+      } catch (error) {
+        updateDatasetStatus(`Automatisches Laden nicht möglich: ${error.message} Nutze alternativ "Datei wählen".`, true);
+      }
+    }
+
+    function loadPickedFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.addEventListener("load", () => {
+        try { setDataset(JSON.parse(reader.result), file.name); }
+        catch (error) { updateDatasetStatus(`Diese JSON-Datei passt nicht: ${error.message}`, true); }
+      });
+      reader.addEventListener("error", () => updateDatasetStatus("Die Datei konnte nicht gelesen werden.", true));
+      reader.readAsText(file, "utf-8");
+    }
+
+    const insults = [
+      "Das war fachlich mutig. Also leider zu mutig.",
+      "Interessante Theorie. Leider nicht die richtige.",
+      "Knapp daneben. Also nicht knapp genug.",
+      "Diese Antwort hat Selbstvertrauen, aber keine Grundlage.",
+      "Du hast geantwortet, als wäre Raten ein Lernkonzept.",
+      "Das sah kurz kompetent aus. War es dann aber nicht.",
+      "Starker Versuch. Fachlich ungefähr auf dem Niveau eines kaputten Taschenrechners.",
+      "Die Antwort war kreativ. Die Punkte leider nicht.",
+      "Man spürt die Energie. Nur leider nicht den Stoff.",
+      "Wenn das ein Angebot wäre, würde ich es ablehnen.",
+      "Diese Antwort hat dieselbe Stabilität wie WLAN im Zug.",
+      "Das war eher Bauchgefühl als Fachwissen.",
+      "Nicht böse gemeint, aber das war kompletter Fachbeifang.",
+      "Das war so falsch, es wollte schon wieder originell sein.",
+      "Du bist da mit voller Überzeugung in die falsche Richtung marschiert.",
+      "Respekt fürs Selbstbewusstsein. Inhaltlich eher schwierig.",
+      "Die Antwort war da. Die Logik war verhindert.",
+      "Das war kein Rechenweg, das war ein Hilferuf.",
+      "Da hat jemand Begriffe gemixt wie ein DJ ohne Gehör.",
+      "Fast beeindruckend, wie konsequent das danebenlag.",
+      "Die Antwort war frei gesprochen, nur leider auch frei von Inhalt.",
+      "Mutig geklickt. Der Stoff hat trotzdem nicht zugestimmt.",
+      "Das war eher Fanfiction als Fachwissen.",
+      "Knallhart daneben. Fast schon mit Ansage.",
+      "Du hast die Antwort genommen, die man aus Höflichkeit liegen lässt.",
+      "Das war so falsch, selbst der Taschenrechner wollte wegschauen.",
+      "Solide daneben. Nicht schön, aber eindeutig.",
+      "Das war keine Wissenslücke mehr, das war eine Eventfläche.",
+      "In einer alternativen Realität vielleicht richtig. Hier leider nicht.",
+      "Die Antwort hat geliefert. Nur eben Unsinn."
+    ];
+
+    const praise = [
+      "Sauber. Genau so.",
+      "Stark. Das sitzt.",
+      "Richtig. Dein Gehirn arbeitet heute biologisch brauchbar.",
+      "Sehr gut. Keine peinlichen Nebenwirkungen.",
+      "Treffer. Selten so schön korrekt.",
+      "Stabil. Das war kein Glück, das war Können.",
+      "Exakt. So mag der Stoff dich.",
+      "Jawohl. Fachlich sauber versenkt.",
+      "Richtig. Da hat jemand tatsächlich gelernt.",
+      "Schön gelöst. Fast schon professionell.",
+      "Das war verdächtig kompetent.",
+      "Direkt richtig. Ganz unangenehm stark.",
+      "So darf eine Antwort aussehen.",
+      "Glasklar. Kein Zufall, kein Gewürfel.",
+      "Das war Klassenarbeitsniveau ohne peinliche Nebengeräusche."
+    ];
+
+    const quizFileSelect = document.getElementById("quizFileSelect");
+    const quizFileInput = document.getElementById("quizFileInput");
+    const loadSelectedFileBtn = document.getElementById("loadSelectedFileBtn");
+    const dataStatus = document.getElementById("dataStatus");
+    const dataSourceStat = document.getElementById("dataSourceStat");
+    const modeChips = document.getElementById("modeChips");
+    const topicChips = document.getElementById("topicChips");
+    const startBtn = document.getElementById("startBtn");
+    const reshuffleBtn = document.getElementById("reshuffleBtn");
+    const soundToggle = document.getElementById("soundToggle");
+    const sassyToggle = document.getElementById("sassyToggle");
+    const tinderToggle = document.getElementById("tinderToggle");
+    const modeDescription = document.getElementById("modeDescription");
+    const questionCountStat = document.getElementById("questionCountStat");
+    const highscoreLabel = document.getElementById("highscoreLabel");
+
+    const idleScreen = document.getElementById("idleScreen");
+    const quizScreen = document.getElementById("quizScreen");
+    const resultScreen = document.getElementById("resultScreen");
+
+    const modePill = document.getElementById("modePill");
+    const topicPill = document.getElementById("topicPill");
+    const scorePill = document.getElementById("scorePill");
+    const questionPill = document.getElementById("questionPill");
+    const progressBar = document.getElementById("progressBar");
+    const questionTopicBadge = document.getElementById("questionTopicBadge");
+    const questionPointsBadge = document.getElementById("questionPointsBadge");
+    const questionTypeBadge = document.getElementById("questionTypeBadge");
+    const questionText = document.getElementById("questionText");
+    const questionSubtext = document.getElementById("questionSubtext");
+    const choiceContainer = document.getElementById("choiceContainer");
+    const inputContainer = document.getElementById("inputContainer");
+    const inputLabel = document.getElementById("inputLabel");
+    const numericAnswer = document.getElementById("numericAnswer");
+    const submitBtn = document.getElementById("submitBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const quitBtn = document.getElementById("quitBtn");
+    const feedbackBox = document.getElementById("feedbackBox");
+    const feedbackState = document.getElementById("feedbackState");
+    const feedbackPoints = document.getElementById("feedbackPoints");
+    const feedbackExplanation = document.getElementById("feedbackExplanation");
+    const feedbackAnswer = document.getElementById("feedbackAnswer");
+
+    const resultPoints = document.getElementById("resultPoints");
+    const resultPercent = document.getElementById("resultPercent");
+    const resultGrade = document.getElementById("resultGrade");
+    const resultTitle = document.getElementById("resultTitle");
+    const resultText = document.getElementById("resultText");
+    const resultBreakdown = document.getElementById("resultBreakdown");
+    const restartBtn = document.getElementById("restartBtn");
+    const reviewToggleBtn = document.getElementById("reviewToggleBtn");
+    const reviewList = document.getElementById("reviewList");
+
+    questionCountStat.textContent = String(questions.length);
+
+    const state = {
+      mode: "practice",
+      topic: "all",
+      quizQuestions: [],
+      currentIndex: 0,
+      totalPoints: 0,
+      score: 0,
+      selectedChoice: null,
+      revealed: false,
+      answered: [],
+      soundOn: true,
+      sassyOn: true,
+      tinderOn: false,
+      tinderIndex: 0
+    };
+
+    function shuffle(list) {
+      const arr = [...list];
+      for (let i = arr.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function sample(list, count) {
+      return shuffle(list).slice(0, count);
+    }
+
+    function normalizeNumberInput(value) {
+      return value.trim().replace(",", ".").replace(/\s+/g, "");
+    }
+
+    const textReplacements = [];
+
+    function prettyText(value) {
+      return value;
+    }
+
+    function getTopicLabel(id) {
+      const found = topics.find(function(topic) { return topic.id === id; });
+      return prettyText(found ? found.label : id);
+    }
+
+    function getModeLabel(id) {
+      const found = modes.find(function(mode) { return mode.id === id; });
+      return prettyText(found ? found.label : id);
+    }
+
+    function renderModeChips() {
+      modeChips.innerHTML = "";
+      modes.forEach((mode) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = `chip ${state.mode === mode.id ? "active" : ""}`;
+        button.textContent = prettyText(mode.label);
+        button.addEventListener("click", () => {
+          state.mode = mode.id;
+          renderModeChips();
+          modeDescription.innerHTML = mode.description;
+        });
+        modeChips.appendChild(button);
+      });
+      modeDescription.innerHTML = prettyText(modes.find((mode) => mode.id === state.mode).description);
+    }
+
+    function renderTopicChips() {
+      topicChips.innerHTML = "";
+      topics.forEach((topic) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = `chip ${state.topic === topic.id ? "active" : ""}`;
+        button.textContent = prettyText(topic.label);
+        button.addEventListener("click", () => {
+          state.topic = topic.id;
+          renderTopicChips();
+        });
+        topicChips.appendChild(button);
+      });
+    }
+
+    function getAvailableQuestions() {
+      if (state.topic === "all") return questions;
+      return questions.filter((question) => question.topic === state.topic);
+    }
+
+    function buildPracticeQuiz() {
+      const base = getAvailableQuestions();
+      if (state.topic === "all") return shuffle(base);
+      return shuffle(base).slice(0, Math.min(base.length, 12));
+    }
+
+    function buildExamQuiz() {
+      const blueprint = examBlueprint[state.topic] || examBlueprint.all;
+      const picked = [];
+      Object.entries(blueprint).forEach(([topicId, amount]) => {
+        const pool = questions.filter((question) => question.topic === topicId);
+        picked.push(...sample(pool, Math.min(pool.length, amount)));
+      });
+      const unique = [];
+      const seen = new Set();
+      shuffle(picked).forEach((question) => {
+        if (!seen.has(question.id)) {
+          seen.add(question.id);
+          unique.push(question);
+        }
+      });
+      return unique;
+    }
+
+    function buildQuizSet() {
+      const set = state.mode === "exam" ? buildExamQuiz() : buildPracticeQuiz();
+      return set.length ? set : shuffle(questions).slice(0, 8);
+    }
+
+    function getHighscoreKey() {
+      return `jsonQuizBest:${activeDatasetName || "ungeladen"}`;
+    }
+
+    function updateHighscoreLabel() {
+      const raw = localStorage.getItem(getHighscoreKey());
+      if (!raw) {
+        highscoreLabel.textContent = "Highscore: -";
+        return;
+      }
+      try {
+        const parsed = JSON.parse(raw);
+        highscoreLabel.textContent = `Highscore: ${parsed.percent}% / Note ${parsed.grade}`;
+      } catch (error) {
+        highscoreLabel.textContent = "Highscore: -";
+      }
+    }
+
+    function saveHighscore(percent, grade) {
+      const raw = localStorage.getItem(getHighscoreKey());
+      let current = null;
+      if (raw) {
+        try {
+          current = JSON.parse(raw);
+        } catch (error) {
+          current = null;
+        }
+      }
+      if (!current || percent > current.percent) {
+        localStorage.setItem(getHighscoreKey(), JSON.stringify({ percent, grade }));
+      }
+      updateHighscoreLabel();
+    }
+
+    function startQuiz() {
+      if (!questions.length) {
+        updateDatasetStatus("Bitte zuerst eine JSON-Datei laden.", true);
+        return;
+      }
+      state.quizQuestions = buildQuizSet();
+      state.currentIndex = 0;
+      state.score = 0;
+      state.answered = [];
+      state.totalPoints = state.quizQuestions.reduce((sum, question) => sum + question.points, 0);
+      state.selectedChoice = null;
+      state.revealed = false;
+      reviewList.classList.add("hidden");
+      reviewToggleBtn.textContent = "Fragen-Review anzeigen";
+      idleScreen.classList.add("hidden");
+      resultScreen.classList.add("hidden");
+      quizScreen.classList.remove("hidden");
+      renderQuestion();
+      playSound("start");
+    }
+
+    function renderQuestion() {
+      const question = state.quizQuestions[state.currentIndex];
+      state.selectedChoice = null;
+      state.revealed = false;
+      state.tinderIndex = 0;
+      feedbackBox.classList.remove("show");
+      nextBtn.classList.add("hidden");
+      submitBtn.disabled = false;
+      submitBtn.classList.remove("hidden");
+      numericAnswer.value = "";
+      choiceContainer.innerHTML = "";
+
+      modePill.textContent = `Modus: ${getModeLabel(state.mode)}`;
+      topicPill.textContent = `Thema: ${state.topic === "all" ? "Gemischt" : getTopicLabel(state.topic)}`;
+      scorePill.textContent = `Punkte: ${state.score}`;
+      questionPill.textContent = `Frage ${state.currentIndex + 1}/${state.quizQuestions.length}`;
+      progressBar.style.width = `${(state.currentIndex / state.quizQuestions.length) * 100}%`;
+
+      questionTopicBadge.textContent = getTopicLabel(question.topic);
+      questionPointsBadge.textContent = `${question.points} Punkte`;
+      questionTypeBadge.textContent = question.type === "mc" ? "Multiple Choice" : "Rechenfrage";
+      questionText.textContent = prettyText(question.prompt);
+      questionSubtext.textContent = prettyText(question.subtext || "");
+
+      if (question.type === "mc") {
+        inputContainer.classList.add("hidden");
+        choiceContainer.classList.remove("hidden");
+        if (state.tinderOn) {
+          submitBtn.classList.add("hidden");
+          renderTinderChoice(question);
+        } else {
+          question.options.forEach((option, index) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "choice";
+            button.innerHTML = `<strong>${String.fromCharCode(65 + index)}</strong>${prettyText(option)}`;
+            button.addEventListener("click", () => {
+              if (state.revealed) return;
+              state.selectedChoice = index;
+              [...choiceContainer.children].forEach((child) => child.classList.remove("selected"));
+              button.classList.add("selected");
+            });
+            choiceContainer.appendChild(button);
+          });
+        }
+      } else {
+        choiceContainer.classList.add("hidden");
+        inputContainer.classList.remove("hidden");
+        inputLabel.textContent = prettyText(question.subtext || "Deine Antwort");
+      }
+    }
+
+    function renderTinderChoice(question) {
+      const currentIndex = state.tinderIndex % question.options.length;
+      const option = question.options[currentIndex];
+      choiceContainer.innerHTML = `
+        <div class="tinder-wrap">
+          <div class="tinder-hint">Tinder-Modus: <strong>nach links wischen</strong> = nächste Antwort anschauen, <strong>nach rechts wischen</strong> = diese Antwort nehmen.</div>
+          <div class="tinder-stage">
+            <div class="tinder-card" id="tinderCard">
+              <div class="choice-label">Antwort ${String.fromCharCode(65 + currentIndex)}</div>
+              <div class="choice-body">${prettyText(option)}</div>
+              <div class="choice-meta">Karte ${currentIndex + 1} von ${question.options.length}</div>
+            </div>
+          </div>
+          <div class="tinder-actions">
+            <button type="button" class="small-btn tinder-btn" id="tinderSkipBtn">← Weiter</button>
+            <button type="button" class="small-btn primary tinder-btn" id="tinderPickBtn">Diese Antwort nehmen →</button>
+          </div>
+        </div>
+      `;
+
+      const card = document.getElementById("tinderCard");
+      const skipBtn = document.getElementById("tinderSkipBtn");
+      const pickBtn = document.getElementById("tinderPickBtn");
+
+      skipBtn.addEventListener("click", () => cycleTinderOption(1));
+      pickBtn.addEventListener("click", () => pickTinderOption(currentIndex));
+      attachSwipe(card, {
+        onLeft: () => cycleTinderOption(1),
+        onRight: () => pickTinderOption(currentIndex)
+      });
+    }
+
+    function cycleTinderOption(step) {
+      const question = state.quizQuestions[state.currentIndex];
+      state.tinderIndex = (state.tinderIndex + step + question.options.length) % question.options.length;
+      renderTinderChoice(question);
+    }
+
+    function pickTinderOption(index) {
+      if (state.revealed) return;
+      state.selectedChoice = index;
+      revealAnswer();
+    }
+
+    function attachSwipe(element, handlers) {
+      let startX = 0;
+      let currentX = 0;
+      let dragging = false;
+
+      const moveCard = (deltaX) => {
+        element.style.transform = `translateX(${deltaX}px) rotate(${deltaX / 18}deg)`;
+        element.style.opacity = String(Math.max(0.45, 1 - Math.abs(deltaX) / 260));
+      };
+
+      const resetCard = () => {
+        element.classList.remove("dragging");
+        element.style.transform = "";
+        element.style.opacity = "";
+      };
+
+      const start = (clientX) => {
+        dragging = true;
+        startX = clientX;
+        currentX = clientX;
+        element.classList.add("dragging");
+      };
+
+      const move = (clientX) => {
+        if (!dragging) return;
+        currentX = clientX;
+        moveCard(currentX - startX);
+      };
+
+      const end = () => {
+        if (!dragging) return;
+        dragging = false;
+        const deltaX = currentX - startX;
+        if (deltaX < -90) {
+          handlers.onLeft();
+        } else if (deltaX > 90) {
+          handlers.onRight();
+        }
+        resetCard();
+      };
+
+      element.addEventListener("pointerdown", (event) => start(event.clientX));
+      element.addEventListener("pointermove", (event) => move(event.clientX));
+      element.addEventListener("pointerup", end);
+      element.addEventListener("pointercancel", end);
+      element.addEventListener("pointerleave", () => {
+        if (dragging) end();
+      });
+    }
+
+    function gradeFromPercent(percent) {
+      if (percent >= 92) return 1;
+      if (percent >= 81) return 2;
+      if (percent >= 67) return 3;
+      if (percent >= 50) return 4;
+      if (percent >= 30) return 5;
+      return 6;
+    }
+
+    function resultComment(percent) {
+      if (percent >= 92) {
+        return {
+          title: "Note 1. Uebertrieben stabil.",
+          text: "Das war nicht nur gut, das war fast schon unangenehm souverän. Wenn du so in die Klassenarbeit gehst, braucht die Note kaum noch einen Defibrillator."
+        };
+      }
+      if (percent >= 81) {
+        return {
+          title: "Note 2. Sehr ordentlich.",
+          text: "Starker Auftritt. Nicht komplett gottlos dominant, aber klar über Klassendurchschnitt-Material."
+        };
+      }
+      if (percent >= 67) {
+        return {
+          title: "Note 3. Solide mit Luft nach oben.",
+          text: "Das reicht stabil, aber da steckt noch Potenzial drin. Ein paar Begriffe und Formeln sitzen noch nicht mit voller Wucht."
+        };
+      }
+      if (percent >= 50) {
+        return {
+          title: "Note 4. Gerade noch verkehrstüchtig.",
+          text: "Bestanden, aber mit dem Charme eines Notfalllandeanflugs. Vor der echten Arbeit solltest du wirklich noch lernen."
+        };
+      }
+      if (percent >= 30) {
+        return {
+          title: "Note 5. Kritisch.",
+          text: "Da wurde einiges kreativ verwechselt. Du brauchst kein Glück, du brauchst Wiederholung."
+        };
+      }
+      return {
+        title: "Note 6. Respektlos wenig richtig.",
+        text: "Das war eher Fanfiction als Fachwissen. Gute Nachricht: Schlimmer ist schwer. Schlechte Nachricht: Lernen wäre jetzt nicht optional."
+      };
+    }
+
+    function summarizePerformance() {
+      const byTopic = {};
+      state.answered.forEach((entry) => {
+        if (!byTopic[entry.topic]) {
+          byTopic[entry.topic] = { got: 0, total: 0 };
+        }
+        byTopic[entry.topic].got += entry.gained;
+        byTopic[entry.topic].total += entry.points;
+      });
+      return Object.entries(byTopic)
+        .map(([topicId, values]) => `${getTopicLabel(topicId)}: ${values.total ? Math.round((values.got / values.total) * 100) : 0}%`)
+        .join(" | ");
+    }
+
+    function evaluateQuestion(question) {
+      if (question.type === "mc") return state.selectedChoice === question.correctIndex;
+      const raw = normalizeNumberInput(numericAnswer.value);
+      if (raw === "") return null;
+      const numeric = Number(raw);
+      if (Number.isNaN(numeric)) return false;
+      return Math.abs(numeric - question.answer) <= question.tolerance;
+    }
+
+    function getUserAnswerLabel(question) {
+      if (question.type === "mc") {
+        if (state.selectedChoice === null) return "Keine Antwort gewählt.";
+        return prettyText(question.options[state.selectedChoice]);
+      }
+      return prettyText(numericAnswer.value.trim() || "Keine Antwort eingetragen.");
+    }
+
+    function getCorrectAnswerLabel(question) {
+      if (question.type === "mc") return prettyText(question.options[question.correctIndex]);
+      return String(question.answer).replace(".", ",");
+    }
+
+    function randomInsult() {
+      if (!state.sassyOn) return "Leider falsch.";
+      return prettyText(insults[Math.floor(Math.random() * insults.length)]);
+    }
+
+    function randomPraise() {
+      return prettyText(praise[Math.floor(Math.random() * praise.length)]);
+    }
+
+    function revealAnswer() {
+      const question = state.quizQuestions[state.currentIndex];
+      const isCorrect = evaluateQuestion(question);
+      if (isCorrect === null) return;
+
+      state.revealed = true;
+      submitBtn.disabled = true;
+      nextBtn.classList.remove("hidden");
+
+      let gained = 0;
+      if (isCorrect) {
+        gained = question.points;
+        state.score += gained;
+      }
+
+      state.answered.push({
+        id: question.id,
+        topic: question.topic,
+        prompt: question.prompt,
+        points: question.points,
+        gained,
+        correct: isCorrect,
+        correctAnswer: getCorrectAnswerLabel(question),
+        userAnswer: getUserAnswerLabel(question)
+      });
+
+      scorePill.textContent = `Punkte: ${state.score}`;
+      feedbackBox.classList.add("show");
+      feedbackState.textContent = isCorrect ? randomPraise() : randomInsult();
+      feedbackState.className = `feedback-state ${isCorrect ? "correct" : "wrong"}`;
+      feedbackPoints.textContent = isCorrect ? `+${gained} Punkte` : "+0 Punkte";
+      feedbackExplanation.innerHTML = isCorrect
+        ? prettyText(question.explanationCorrect)
+        : `${prettyText(question.explanationWrong)}<br><br><strong>Richtig wäre gewesen:</strong> ${getCorrectAnswerLabel(question)}`;
+      feedbackAnswer.innerHTML = `<strong>Deine Antwort:</strong> ${prettyText(getUserAnswerLabel(question))}`;
+
+      if (question.type === "mc") {
+        [...choiceContainer.children].forEach((button, index) => {
+          if (index === question.correctIndex) button.classList.add("correct");
+          if (!isCorrect && index === state.selectedChoice) button.classList.add("wrong");
+        });
+      }
+
+      playSound(isCorrect ? "correct" : "wrong");
+    }
+
+    function nextQuestion() {
+      if (state.currentIndex < state.quizQuestions.length - 1) {
+        state.currentIndex += 1;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function renderReview() {
+      reviewList.innerHTML = "";
+      state.answered.forEach((entry, index) => {
+        const item = document.createElement("div");
+        item.className = `review-item ${entry.correct ? "correct" : "wrong"}`;
+        item.innerHTML = `
+          <strong>${index + 1}. ${prettyText(entry.prompt)}</strong>
+          <small>${getTopicLabel(entry.topic)} | ${entry.gained}/${entry.points} Punkte</small>
+          <div><strong>Deine Antwort:</strong> ${prettyText(entry.userAnswer)}</div>
+          <div><strong>Richtige Antwort:</strong> ${prettyText(entry.correctAnswer)}</div>
+        `;
+        reviewList.appendChild(item);
+      });
+    }
+
+    function showResults() {
+      quizScreen.classList.add("hidden");
+      resultScreen.classList.remove("hidden");
+      const percent = state.totalPoints ? Math.round((state.score / state.totalPoints) * 100) : 0;
+      const grade = gradeFromPercent(percent);
+      const comment = resultComment(percent);
+      resultPoints.textContent = `${state.score} / ${state.totalPoints}`;
+      resultPercent.textContent = `${percent} %`;
+      resultGrade.textContent = String(grade);
+      resultTitle.textContent = prettyText(comment.title);
+      resultText.textContent = prettyText(comment.text);
+      resultBreakdown.textContent = summarizePerformance();
+      renderReview();
+      saveHighscore(percent, grade);
+      playSound(percent >= 67 ? "victory" : "defeat");
+    }
+
+    function toggleReview() {
+      const hidden = reviewList.classList.toggle("hidden");
+      reviewToggleBtn.textContent = hidden ? "Fragen-Review anzeigen" : "Fragen-Review verbergen";
+    }
+
+    function resetToIdle() {
+      quizScreen.classList.add("hidden");
+      resultScreen.classList.add("hidden");
+      idleScreen.classList.remove("hidden");
+      playSound("start");
+    }
+
+    let audioContext = null;
+
+    function getAudio() {
+      if (!state.soundOn) return null;
+      if (!audioContext) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        audioContext = new AudioCtx();
+      }
+      if (audioContext.state === "suspended") audioContext.resume();
+      return audioContext;
+    }
+
+    function beep(freq, duration, type, volume, delay = 0) {
+      const ctx = getAudio();
+      if (!ctx) return;
+      const now = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(volume, now + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration);
+    }
+
+    function playSound(kind) {
+      if (!state.soundOn) return;
+      if (kind === "correct") {
+        beep(540, 0.12, "triangle", 0.08);
+        beep(760, 0.18, "triangle", 0.07, 0.08);
+      } else if (kind === "wrong") {
+        beep(220, 0.18, "sawtooth", 0.06);
+        beep(170, 0.22, "sawtooth", 0.05, 0.06);
+      } else if (kind === "start") {
+        beep(320, 0.08, "sine", 0.05);
+        beep(460, 0.1, "sine", 0.05, 0.08);
+      } else if (kind === "victory") {
+        beep(420, 0.12, "triangle", 0.07);
+        beep(560, 0.12, "triangle", 0.07, 0.09);
+        beep(760, 0.2, "triangle", 0.08, 0.18);
+      } else if (kind === "defeat") {
+        beep(240, 0.12, "square", 0.05);
+        beep(200, 0.18, "square", 0.05, 0.1);
+        beep(150, 0.22, "square", 0.04, 0.2);
+      }
+    }
+
+    startBtn.addEventListener("click", startQuiz);
+    reshuffleBtn.addEventListener("click", () => {
+      playSound("start");
+      const preview = buildQuizSet();
+      const total = preview.reduce((sum, question) => sum + question.points, 0);
+      modeDescription.innerHTML = `${prettyText(modes.find((mode) => mode.id === state.mode).description)}<br><br><strong>Nächste Mischung:</strong> ${preview.length} Fragen, ${total} Punkte möglich.`;
+    });
+
+    soundToggle.addEventListener("click", () => {
+      state.soundOn = !state.soundOn;
+      soundToggle.classList.toggle("active", state.soundOn);
+      soundToggle.textContent = state.soundOn ? "Sounds an" : "Sounds aus";
+      if (state.soundOn) playSound("start");
+    });
+
+    sassyToggle.addEventListener("click", () => {
+      state.sassyOn = !state.sassyOn;
+      sassyToggle.classList.toggle("active", state.sassyOn);
+      sassyToggle.textContent = state.sassyOn ? "Sarkasmus an" : "Sarkasmus aus";
+    });
+
+    tinderToggle.addEventListener("click", () => {
+      state.tinderOn = !state.tinderOn;
+      tinderToggle.classList.toggle("active", state.tinderOn);
+      tinderToggle.textContent = state.tinderOn ? "Tinder-Modus an" : "Tinder-Modus aus";
+      if (state.tinderOn) playSound("start");
+    });
+
+    submitBtn.addEventListener("click", () => {
+      const question = state.quizQuestions[state.currentIndex];
+      if (question.type === "mc" && state.selectedChoice === null) return;
+      if (question.type === "numeric" && numericAnswer.value.trim() === "") return;
+      revealAnswer();
+    });
+
+    nextBtn.addEventListener("click", nextQuestion);
+    quitBtn.addEventListener("click", showResults);
+    restartBtn.addEventListener("click", resetToIdle);
+    reviewToggleBtn.addEventListener("click", toggleReview);
+    loadSelectedFileBtn.addEventListener("click", loadSelectedDataset);
+    quizFileSelect.addEventListener("change", loadSelectedDataset);
+    quizFileInput.addEventListener("change", (event) => loadPickedFile(event.target.files[0]));
+
+    numericAnswer.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" && !state.revealed) {
+        event.preventDefault();
+        submitBtn.click();
+      }
+    });
+
+
+    startBtn.disabled = true;
+    reshuffleBtn.disabled = true;
+    renderModeChips();
+    renderTopicChips();
+    updateHighscoreLabel();
+    updateQuestionCount();
+    loadManifest();
+    loadSelectedDataset();
+  </script>
+</body>
+</html>
